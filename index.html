@@ -13,7 +13,7 @@
             --primary-blue: #0066cc;
             --soft-green: #2e7d32;
             --soft-orange: #e65100;
-            --danger-red: #df2c2c;
+            --neutral-slate: #5a6e7f; /* Replaced red with a soft, friendly slate grey */
             --bg-color: #f8fafc;
             --card-color: #ffffff;
             --text-main: #2d3748;
@@ -101,7 +101,8 @@
             margin-bottom: 24px;
         }
 
-        .ending-box.broke { background-color: #fff5f5; border-left: 5px solid var(--danger-red); }
+        /* Using soft colors instead of bright red */
+        .ending-box.broke { background-color: #f0f4f8; border-left: 5px solid var(--neutral-slate); }
         .ending-box.anxious { background-color: #fffaf0; border-left: 5px solid var(--soft-orange); }
         .ending-box.balanced { background-color: #f0fdf4; border-left: 5px solid var(--soft-green); }
         .ending-box.detached { background-color: #f8fafc; border-left: 5px solid var(--text-muted); }
@@ -138,7 +139,6 @@
         }
     </style>
 
-    <!-- THE UNBLOCKING SCRIPT GOES HERE -->
     <script>
         window.goTo = function(targetScreenId) {
             var allScreens = document.querySelectorAll('.game-card');
@@ -157,20 +157,20 @@
 <div class="container">
     <h2>Level 4: The Social Squeeze Game</h2>
     <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 32px;">
-        Navigate peer pressure without hurting your wallet.
+        Learn how to hang out with friends without spending too much money.
     </p>
 
     <!-- STEP 1: START SCREEN -->
     <div id="screen-start" class="game-card active">
         <div class="situation-box">
-            It is Friday afternoon right after school. Your group of friends excitedly decides to head over to a trendy bubble tea shop inside a premium shopping mall. A single drink there costs <strong>HK$55</strong>. You only have a little spending money left for the week.
+            It is Friday afternoon right after school. Your friends want to go to a popular bubble tea shop inside a big shopping mall. One drink costs <strong>HK$55</strong>. You only have a little bit of pocket money left for the week.
         </div>
         <div class="choices-container">
             <button class="choice-button" onclick="window.goTo('screen-mall')">
-                <strong>Choice A:</strong> Go along to the mall and buy the HK$55 drink so you fit in.
+                <strong>Choice A:</strong> Go to the mall with them and buy the HK$55 drink.
             </button>
             <button class="choice-button" onclick="window.goTo('screen-local')">
-                <strong>Choice B:</strong> Speak up and suggest going to a local cha chaan teng down the street instead.
+                <strong>Choice B:</strong> Ask your friends to go to a local neighborhood café down the street instead.
             </button>
         </div>
     </div>
@@ -178,14 +178,14 @@
     <!-- STEP 2: CHOICE A PATH (THE MALL) -->
     <div id="screen-mall" class="game-card">
         <div class="situation-box">
-            You are at the mall café and just spent HK$55. Your friends finish their drinks and suddenly decide they want to walk over to the mall theater to catch a movie. The ticket costs an extra <strong>HK$100</strong>.
+            You go to the mall and spend HK$55 on the drink. After finishing, your friends suddenly decide they want to watch a movie upstairs. The movie ticket costs an extra <strong>HK$100</strong>.
         </div>
         <div class="choices-container">
             <button class="choice-button" onclick="window.goTo('end-broke')">
-                <strong>Choice A-A:</strong> Buy the movie ticket. You don't want anyone to think you can't afford it.
+                <strong>Choice A-A:</strong> Buy the movie ticket so you don't feel left out.
             </button>
             <button class="choice-button" onclick="window.goTo('end-anxious')">
-                <strong>Choice A-B:</strong> Make up an excuse about needing to head home early to study.
+                <strong>Choice A-B:</strong> Say you need to go home early.
             </button>
         </div>
     </div>
@@ -193,14 +193,14 @@
     <!-- STEP 2: CHOICE B PATH (THE LOCAL SHOP) -->
     <div id="screen-local" class="game-card">
         <div class="situation-box">
-            Your friends agree to the local cha chaan teng! You buy a local milk tea for just <strong>HK$15</strong>. Two of your friends admit they were secretly worried about mall prices too. After a while, someone suggests ordering a HK$30 snack platter to split evenly among the three of you (<strong>HK$10 each</strong>).
+            Your friends say yes to the local café! You buy a local milk tea for just <strong>HK$15</strong>. Two of your friends admit they were also worried about mall prices. Later, someone wants to order a HK$30 snack platter to share equally among the three of you (<strong>HK$10 each</strong>).
         </div>
         <div class="choices-container">
             <button class="choice-button" onclick="window.goTo('end-balanced')">
-                <strong>Choice B-A:</strong> Pitch in your HK$10 share to enjoy the food together.
+                <strong>Choice B-A:</strong> Pay your HK$10 share to enjoy the snacks together.
             </button>
             <button class="choice-button" onclick="window.goTo('end-detached')">
-                <strong>Choice B-B:</strong> Say no to the snack and just finish your tea.
+                <strong>Choice B-B:</strong> Say no to the snack and just drink your tea.
             </button>
         </div>
     </div>
@@ -208,37 +208,42 @@
     <!-- ENDING 1 -->
     <div id="end-broke" class="game-card">
         <div class="ending-box broke">
-            <h3>🏁 Ending 1: Broke & Stressed</h3>
-            <p>You stayed with the group the entire afternoon, but spent HK$155 total. Your wallet is completely empty for the rest of the week.</p>
+            <h3>🏁 Ending 1: Out of Money</h3>
+            <p>You stayed with your friends all afternoon, but you spent HK$155 in total. Now you have no pocket money left for the rest of the week.</p>
             
             <div class="takeaway-section">
-                <div class="solution-title">💡 Learning Outcome:</div>
-                <p style="margin: 0 0 12px 0;">Passive overspending to match peer expectations instantly destroys your budget margin, leading to extreme stress over fixed survival costs later.</p>
+                <div class="solution-title">💡 What We Learned:</div>
+                <p style="margin: 0 0 12px 0;">Spending too much money just to copy your friends can leave you with no money for important things later, like your bus or train fare.</p>
                 
-                <div class="solution-title">🛠️ Real-Life Solution:</div>
-                <p style="margin: 0;"><strong>The Stop-Gap Rule:</strong> If you accidentally overspend, separate your basic transit money (Octopus balance) immediately from the rest of your cash so you can still structurally get to school. Next time, stand firm early: <em>"I can stay for drinks today, going to pass on the movie!"</em></p>
+                <div class="solution-title">🛠️ A Better Way Next Time:</div>
+                <p style="margin: 0;"><strong>Set a Friendly Limit:</strong> You can stay for the drinks but skip the expensive movie! Try saying: <em>"The bubble tea was fun, but I'll pass on the movie today. See you guys on Monday!"</em></p>
             </div>
         </div>
-        <button class="reset-button" onclick="window.goTo('screen-start')">Try a Different Route 🔄</button>
+        <button class="reset-button" onclick="window.goTo('screen-start')">Try Another Choice 🔄</button>
     </div>
 
     <!-- ENDING 2 -->
     <div id="end-anxious" class="game-card">
         <div class="ending-box anxious">
-            <h3>🏁 Ending 2: Anxious & Isolated</h3>
-            <p>You spent HK$55 on a drink you didn't really want, and then went home early out of guilt anyway. You missed the movie and spent your evening alone.</p>
+            <h3>🏁 Ending 2: Missed the Fun</h3>
+            <p>You spent HK$55 on a drink you didn't really want, and then you went home early anyway. You saved your movie money, but you missed out on the weekend fun.</p>
             
             <div class="takeaway-section">
-                <div class="solution-title">💡 Learning Outcome:</div>
-                <p style="margin: 0 0 12px 0;">Combining defensive peer avoidance with partial overspending gives you the worst of both worlds—financial strain and social disconnect.</p>
+                <div class="solution-title">💡 What We Learned:</div>
+                <p style="margin: 0 0 12px 0;">Going to an expensive place and then leaving early means you spend money and still miss out on hanging out with your friends.</p>
                 
-                <div class="solution-title">🛠️ Real-Life Solution:</div>
-                <p style="margin: 0;"><strong>The Counter-Offer Strategy:</strong> Don't wait until you're already inside an expensive venue to drop out. If you go home early, be the one to set up the next low-cost plan over text: <em>"Sorry I had to split early guys! Let's play basketball at the local court on Monday."</em></p>
+                <div class="solution-title">🛠️ A Better Way Next Time:</div>
+                <p style="margin: 0;"><strong>Offer a Cheap Plan Later:</strong> If you have to leave early to save money, be the one to plan the next fun activity! Send a text later saying: <em>"Sorry I had to run early! Let's play basketball at the park after school on Monday."</em></p>
             </div>
         </div>
-        <button class="reset-button" onclick="window.goTo('screen-start')">Try a Different Route 🔄</button>
+        <button class="reset-button" onclick="window.goTo('screen-start')">Try Another Choice 🔄</button>
     </div>
 
     <!-- ENDING 3 -->
     <div id="end-balanced" class="game-card">
         <div class="ending-box balanced">
+            <h3>🏁 Ending 3: Great Balance!</h3>
+            <p>Great job! You spent only HK$25 in total. By speaking up, you saved your own money, helped your friends save their money, and had a wonderful afternoon together.</p>
+            
+
+        
