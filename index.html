@@ -13,7 +13,7 @@
             --primary-blue: #0066cc;
             --soft-green: #2e7d32;
             --soft-orange: #e65100;
-            --neutral-slate: #5a6e7f; /* Replaced red with a soft, friendly slate grey */
+            --neutral-slate: #5a6e7f;
             --bg-color: #f8fafc;
             --card-color: #ffffff;
             --text-main: #2d3748;
@@ -101,7 +101,6 @@
             margin-bottom: 24px;
         }
 
-        /* Using soft colors instead of bright red */
         .ending-box.broke { background-color: #f0f4f8; border-left: 5px solid var(--neutral-slate); }
         .ending-box.anxious { background-color: #fffaf0; border-left: 5px solid var(--soft-orange); }
         .ending-box.balanced { background-color: #f0fdf4; border-left: 5px solid var(--soft-green); }
@@ -140,6 +139,7 @@
     </style>
 
     <script>
+        // Loaded first in the header to ensure it never crashes on click
         window.goTo = function(targetScreenId) {
             var allScreens = document.querySelectorAll('.game-card');
             for (var i = 0; i < allScreens.length; i++) {
